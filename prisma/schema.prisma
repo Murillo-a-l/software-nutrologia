@@ -83,24 +83,31 @@ model Assessment {
   patientId        String
   patient          Patient   @relation(fields: [patientId], references: [id])
   dateTime         DateTime  @default(now())
+
+  // ===== MEDIDAS BÁSICAS =====
   weightKg         Float?
   bfPercent        Float?
+
+  // ===== CIRCUNFERÊNCIAS (cm) =====
   waistCm          Float?
   hipCm            Float?
   neckCm           Float?
-  skeletalMuscleKg Float?
-  ffmKg            Float?
-  visceralFatIndex Float?
-  tbwL             Float?
-  ecwL             Float?
-  icwL             Float?
-  phaseAngleDeg    Float?
-  activityLevel    String?
-  estimatedIntakeKcal Float?
-  exerciseEnergyExpenditureKcal Float?
-  proteinMassKg    Float?
-  mineralMassKg    Float?
-  // Skinfold measurements (mm)
+  chestCm          Float?
+  abdomenCm        Float?
+  armRelaxedRightCm Float?
+  armRelaxedLeftCm  Float?
+  armFlexedRightCm  Float?
+  armFlexedLeftCm   Float?
+  forearmRightCm    Float?
+  forearmLeftCm     Float?
+  thighProximalRightCm Float?
+  thighProximalLeftCm  Float?
+  thighMedialRightCm   Float?
+  thighMedialLeftCm    Float?
+  calfRightCm       Float?
+  calfLeftCm        Float?
+
+  // ===== DOBRAS CUTÂNEAS (mm) =====
   tricepsMm        Float?
   subscapularMm    Float?
   suprailiacMm     Float?
@@ -108,8 +115,60 @@ model Assessment {
   thighMm          Float?
   chestMm          Float?
   midaxillaryMm    Float?
+  calfMm           Float?
+  bicepsMm         Float?
+  supraespinalMm   Float?
   skinfoldProtocol String?
   skinfoldNotes    String?
+
+  // ===== DIÂMETROS ÓSSEOS (cm) =====
+  humerusBicondylarCm Float?
+  femurBicondylarCm   Float?
+  wristBistyloidCm    Float?
+
+  // ===== BIOIMPEDÂNCIA =====
+  skeletalMuscleKg Float?
+  ffmKg            Float?
+  visceralFatIndex Float?
+  visceralFatAreaCm2 Float?
+  tbwL             Float?
+  ecwL             Float?
+  icwL             Float?
+  phaseAngleDeg    Float?
+  proteinMassKg    Float?
+  mineralMassKg    Float?
+
+  // ===== ANÁLISE SEGMENTAR =====
+  leanMassRightArmKg  Float?
+  leanMassLeftArmKg   Float?
+  leanMassTrunkKg     Float?
+  leanMassRightLegKg  Float?
+  leanMassLeftLegKg   Float?
+  fatMassRightArmKg   Float?
+  fatMassLeftArmKg    Float?
+  fatMassTrunkKg      Float?
+  fatMassRightLegKg   Float?
+  fatMassLeftLegKg    Float?
+  ecwRightArmL        Float?
+  ecwLeftArmL         Float?
+  ecwTrunkL           Float?
+  ecwRightLegL        Float?
+  ecwLeftLegL         Float?
+  phaseAngleRightArmDeg Float?
+  phaseAngleLeftArmDeg  Float?
+  phaseAngleTrunkDeg    Float?
+  phaseAngleRightLegDeg Float?
+  phaseAngleLeftLegDeg  Float?
+
+  // ===== DADOS DIETÉTICOS/ATIVIDADE =====
+  activityLevel    String?
+  estimatedIntakeKcal Float?
+  exerciseEnergyExpenditureKcal Float?
+
+  // ===== METAS =====
+  targetBfPercent  Float?
+  targetWeightKg   Float?
+
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
   metrics          Metrics?
@@ -119,35 +178,131 @@ model Metrics {
   id                       String     @id @default(cuid())
   assessmentId             String     @unique
   assessment               Assessment @relation(fields: [assessmentId], references: [id])
+
+  // ===== ÍNDICES ANTROPOMÉTRICOS =====
   bmi                      Float?
   bmiCategory              String?
   waistHeightRatio         Float?
   waistHeightRisk          String?
   waistHipRatio            Float?
   waistHipRisk             String?
+  ponderalIndex            Float?
+  conicity                 Float?
+
+  // ===== COMPOSIÇÃO CORPORAL =====
   fatMassKg                Float?
   leanMassKg               Float?
+  proteinMassKg            Float?
+  mineralMassKg            Float?
+  bcmKg                    Float?
+
+  // ===== ÍNDICES DE COMPOSIÇÃO =====
   smi                      Float?
-  bmrMifflin               Float?
-  bmrCunningham            Float?
-  tdee                     Float?
-  energyAvailability       Float?
-  eaCategory               String?
-  ecwTbwRatio              Float?
-  cardiometabolicScore     Int?
-  cardiometabolicRiskLevel String?
-  redsScore                Int?
-  redsRiskLevel            String?
-  metabolicAgeYears        Int?
   ffmi                     Float?
+  ffmiAdjusted             Float?
   fmi                      Float?
   smmWeightRatio           Float?
-  bcmKg                    Float?
-  bodyCompScore            Int?
-  // Skinfold-derived metrics
+
+  // ===== METABOLISMO =====
+  bmrMifflin               Float?
+  bmrCunningham            Float?
+  bmrHarrisBenedict        Float?
+  bmrKatchMcArdle          Float?
+  tdee                     Float?
+
+  // ===== ENERGIA E RED-S =====
+  energyAvailability       Float?
+  eaCategory               String?
+  redsScore                Int?
+  redsRiskLevel            String?
+
+  // ===== HIDRATAÇÃO =====
+  ecwTbwRatio              Float?
+  ecwTbwRisk               String?
+  hydrationStatus          String?
+  hydrationNeedsL          Float?
+
+  // ===== RISCO CARDIOMETABÓLICO =====
+  cardiometabolicScore     Int?
+  cardiometabolicRiskLevel String?
+  metabolicAgeYears        Int?
+
+  // ===== ÂNGULO DE FASE =====
+  phaseAngleCategory       String?
+  phaseAnglePercentile     Int?
+  phaseAngleInterpretation String?
+
+  // ===== % GORDURA - DOBRAS CUTÂNEAS =====
   bodyDensity              Float?
   bfPercentSkinfold        Float?
   bfPercentMethod          String?
+  bfPercentGuedes          Float?
+  bfPercentPetroski        Float?
+  bfPercentFaulkner        Float?
+  bfPercentDeurenberg      Float?
+  bfPercentSlaughter       Float?
+  bfPercentNavy            Float?
+  sumOfSkinfolds           Float?
+
+  // ===== SOMATOTIPO =====
+  endomorphy               Float?
+  mesomorphy               Float?
+  ectomorphy               Float?
+  somatotype               String?
+  somatotypeCategory       String?
+  somatotypeX              Float?
+  somatotypeY              Float?
+
+  // ===== FRACIONAMENTO 5 COMPONENTES =====
+  adiposeMassKg            Float?
+  muscleMassKg             Float?
+  boneMassKg               Float?
+  residualMassKg           Float?
+  skinMassKg               Float?
+  adiposeMassPercent       Float?
+  muscleMassPercent        Float?
+  boneMassPercent          Float?
+  residualMassPercent      Float?
+  skinMassPercent          Float?
+
+  // ===== PESO IDEAL =====
+  idealWeightLorentz       Float?
+  idealWeightDevine        Float?
+  idealWeightRobinson      Float?
+  idealWeightMiller        Float?
+  idealWeightHamwi         Float?
+  idealWeightBMI22         Float?
+  idealWeightAverage       Float?
+  targetWeightByBf         Float?
+
+  // ===== METAS DE COMPOSIÇÃO =====
+  fatToLoseKg              Float?
+  fatToLosePercent         Float?
+  muscleToGainKg           Float?
+  weightChangeNeededKg     Float?
+  weeksToGoal              Int?
+
+  // ===== ANÁLISE SEGMENTAR =====
+  segmentalLeanBalance     String?
+  armSymmetryPercent       Float?
+  legSymmetryPercent       Float?
+  upperLowerRatio          Float?
+  trunkLimbRatio           Float?
+
+  // ===== CIRCUNFERÊNCIAS CORRIGIDAS =====
+  correctedArmCircCm       Float?
+  muscleArmAreaCm2         Float?
+  fatArmAreaCm2            Float?
+
+  // ===== INDICADORES SUPLEMENTAÇÃO/FÁRMACOS =====
+  sarcopeniaRisk           String?
+  osteoporosisRisk         String?
+  inflammationRisk         String?
+  proteinNeedsGPerKg       Float?
+
+  // ===== SCORE GERAL =====
+  bodyCompScore            Int?
+
   createdAt                DateTime   @default(now())
   updatedAt                DateTime   @updatedAt
 }
