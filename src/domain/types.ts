@@ -22,84 +22,84 @@ export interface AssessmentInput {
   weightKg: number;
 
   // ===== CIRCUNFERÊNCIAS (cm) =====
-  waistCm?: number;           // Cintura
-  hipCm?: number;             // Quadril
-  neckCm?: number;            // Pescoço
-  chestCm?: number;           // Tórax/Peito
-  abdomenCm?: number;         // Abdômen (umbilical)
-  armRelaxedRightCm?: number; // Braço direito relaxado
-  armRelaxedLeftCm?: number;  // Braço esquerdo relaxado
-  armFlexedRightCm?: number;  // Braço direito contraído
-  armFlexedLeftCm?: number;   // Braço esquerdo contraído
-  forearmRightCm?: number;    // Antebraço direito
-  forearmLeftCm?: number;     // Antebraço esquerdo
-  thighProximalRightCm?: number; // Coxa proximal direita
-  thighProximalLeftCm?: number;  // Coxa proximal esquerda
-  thighMedialRightCm?: number;   // Coxa medial direita
-  thighMedialLeftCm?: number;    // Coxa medial esquerda
-  calfRightCm?: number;       // Panturrilha direita
-  calfLeftCm?: number;        // Panturrilha esquerda
+  waistCm?: number | undefined;           // Cintura
+  hipCm?: number | undefined;             // Quadril
+  neckCm?: number | undefined;            // Pescoço
+  chestCm?: number | undefined;           // Tórax/Peito
+  abdomenCm?: number | undefined;         // Abdômen (umbilical)
+  armRelaxedRightCm?: number | undefined; // Braço direito relaxado
+  armRelaxedLeftCm?: number | undefined;  // Braço esquerdo relaxado
+  armFlexedRightCm?: number | undefined;  // Braço direito contraído
+  armFlexedLeftCm?: number | undefined;   // Braço esquerdo contraído
+  forearmRightCm?: number | undefined;    // Antebraço direito
+  forearmLeftCm?: number | undefined;     // Antebraço esquerdo
+  thighProximalRightCm?: number | undefined; // Coxa proximal direita
+  thighProximalLeftCm?: number | undefined;  // Coxa proximal esquerda
+  thighMedialRightCm?: number | undefined;   // Coxa medial direita
+  thighMedialLeftCm?: number | undefined;    // Coxa medial esquerda
+  calfRightCm?: number | undefined;       // Panturrilha direita
+  calfLeftCm?: number | undefined;        // Panturrilha esquerda
 
   // ===== DOBRAS CUTÂNEAS (mm) =====
-  tricepsMm?: number;         // Tríceps
-  subscapularMm?: number;     // Subescapular
-  suprailiacMm?: number;      // Supra-ilíaca
-  abdominalMm?: number;       // Abdominal
-  thighMm?: number;           // Coxa
-  chestMm?: number;           // Peitoral
-  midaxillaryMm?: number;     // Axilar média
-  calfMm?: number;            // Panturrilha
-  bicepsMm?: number;          // Bíceps
-  supraespinalMm?: number;    // Supra-espinal (para somatotipo)
-  skinfoldProtocol?: string;
-  skinfoldNotes?: string;
+  tricepsMm?: number | undefined;         // Tríceps
+  subscapularMm?: number | undefined;     // Subescapular
+  suprailiacMm?: number | undefined;      // Supra-ilíaca
+  abdominalMm?: number | undefined;       // Abdominal
+  thighMm?: number | undefined;           // Coxa
+  chestMm?: number | undefined;           // Peitoral
+  midaxillaryMm?: number | undefined;     // Axilar média
+  calfMm?: number | undefined;            // Panturrilha
+  bicepsMm?: number | undefined;          // Bíceps
+  supraespinalMm?: number | undefined;    // Supra-espinal (para somatotipo)
+  skinfoldProtocol?: string | undefined;
+  skinfoldNotes?: string | undefined;
 
   // ===== DIÂMETROS ÓSSEOS (cm) =====
-  humerusBicondylarCm?: number;  // Bi-epicondilar do úmero
-  femurBicondylarCm?: number;    // Bi-epicondilar do fêmur
-  wristBistyloidCm?: number;     // Bi-estiloide (punho)
+  humerusBicondylarCm?: number | undefined;  // Bi-epicondilar do úmero
+  femurBicondylarCm?: number | undefined;    // Bi-epicondilar do fêmur
+  wristBistyloidCm?: number | undefined;     // Bi-estiloide (punho)
 
   // ===== BIOIMPEDÂNCIA (dados do InBody/similar) =====
-  bfPercent?: number;              // % gordura corporal
-  ffmKg?: number;                  // Massa livre de gordura
-  skeletalMuscleMassKg?: number;   // Massa muscular esquelética
-  tbwL?: number;                   // Água corporal total
-  ecwL?: number;                   // Água extracelular
-  icwL?: number;                   // Água intracelular
-  visceralFatIndex?: number;       // Índice de gordura visceral
-  visceralFatAreaCm2?: number;     // Área de gordura visceral (cm²)
-  phaseAngleDeg?: number;          // Ângulo de fase (graus)
+  bfPercent?: number | undefined;              // % gordura corporal
+  ffmKg?: number | undefined;                  // Massa livre de gordura
+  skeletalMuscleMassKg?: number | undefined;   // Massa muscular esquelética
+  tbwL?: number | undefined;                   // Água corporal total
+  ecwL?: number | undefined;                   // Água extracelular
+  icwL?: number | undefined;                   // Água intracelular
+  visceralFatIndex?: number | undefined;       // Índice de gordura visceral
+  visceralFatAreaCm2?: number | undefined;     // Área de gordura visceral (cm²)
+  phaseAngleDeg?: number | undefined;          // Ângulo de fase (graus)
 
   // ===== ANÁLISE SEGMENTAR (bioimpedância) =====
-  leanMassRightArmKg?: number;
-  leanMassLeftArmKg?: number;
-  leanMassTrunkKg?: number;
-  leanMassRightLegKg?: number;
-  leanMassLeftLegKg?: number;
-  fatMassRightArmKg?: number;
-  fatMassLeftArmKg?: number;
-  fatMassTrunkKg?: number;
-  fatMassRightLegKg?: number;
-  fatMassLeftLegKg?: number;
-  ecwRightArmL?: number;
-  ecwLeftArmL?: number;
-  ecwTrunkL?: number;
-  ecwRightLegL?: number;
-  ecwLeftLegL?: number;
-  phaseAngleRightArmDeg?: number;
-  phaseAngleLeftArmDeg?: number;
-  phaseAngleTrunkDeg?: number;
-  phaseAngleRightLegDeg?: number;
-  phaseAngleLeftLegDeg?: number;
+  leanMassRightArmKg?: number | undefined;
+  leanMassLeftArmKg?: number | undefined;
+  leanMassTrunkKg?: number | undefined;
+  leanMassRightLegKg?: number | undefined;
+  leanMassLeftLegKg?: number | undefined;
+  fatMassRightArmKg?: number | undefined;
+  fatMassLeftArmKg?: number | undefined;
+  fatMassTrunkKg?: number | undefined;
+  fatMassRightLegKg?: number | undefined;
+  fatMassLeftLegKg?: number | undefined;
+  ecwRightArmL?: number | undefined;
+  ecwLeftArmL?: number | undefined;
+  ecwTrunkL?: number | undefined;
+  ecwRightLegL?: number | undefined;
+  ecwLeftLegL?: number | undefined;
+  phaseAngleRightArmDeg?: number | undefined;
+  phaseAngleLeftArmDeg?: number | undefined;
+  phaseAngleTrunkDeg?: number | undefined;
+  phaseAngleRightLegDeg?: number | undefined;
+  phaseAngleLeftLegDeg?: number | undefined;
 
   // ===== DADOS DIETÉTICOS/ATIVIDADE =====
-  activityLevel?: "SEDENTARIO" | "LEVE" | "MODERADO" | "INTENSO" | "ATLETA";
-  estimatedIntakeKcal?: number;
-  exerciseEnergyExpenditureKcal?: number;
+  activityLevel?: "SEDENTARIO" | "LEVE" | "MODERADO" | "INTENSO" | "ATLETA" | undefined;
+  estimatedIntakeKcal?: number | undefined;
+  exerciseEnergyExpenditureKcal?: number | undefined;
 
   // ===== METAS DO PACIENTE =====
-  targetBfPercent?: number;        // % gordura alvo
-  targetWeightKg?: number;         // Peso alvo
+  targetBfPercent?: number | undefined;        // % gordura alvo
+  targetWeightKg?: number | undefined;         // Peso alvo
 }
 
 // ============================================================================
