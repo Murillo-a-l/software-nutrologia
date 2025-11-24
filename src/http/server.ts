@@ -8,6 +8,8 @@ import * as patientService from '../services/patientService.js';
 import * as assessmentService from '../services/assessmentService.js';
 import * as clinicalIntakeService from '../services/clinicalIntakeService.js';
 import { generateAssessmentReportPdf } from '../reports/assessmentReport.js';
+import * as authService from '../services/authService.js';
+import { authenticate, optionalAuth, authorize } from './authMiddleware.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -102,6 +104,151 @@ function validateAssessment(assessment: any): { valid: boolean; error?: string }
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+// ============================================================================
+// ROTAS - AUTENTICAÇÃO
+// ============================================================================
+
+/**
+ * POST /auth/register - Registrar novo usuário
+ */
+app.post('/auth/register', async (req, res) => {
+  console.log('[POST /auth/register] Registrando novo usuário...');
+
+  try {
+    const { email, password, name, role } = req.body;
+
+    // Validações
+    if (!email || !password || !name) {
+      return res.status(400).json({
+        error: 'Email, senha e nome são obrigatórios'
+      });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({
+        error: 'Senha deve ter pelo menos 6 caracteres'
+      });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({
+        error: 'Email inválido'
+      });
+    }
+
+    const result = await authService.register({ email, password, name, role });
+
+    if (!result.success) {
+      return res.status(400).json({ error: result.message });
+    }
+
+    console.log('[POST /auth/register] Usuário registrado:', result.user?.email);
+    res.status(201).json({
+      message: 'Usuário criado com sucesso',
+      token: result.token,
+      user: result.user
+    });
+  } catch (error) {
+    console.error('[POST /auth/register] Erro:', error);
+    res.status(500).json({
+      error: 'Erro ao registrar usuário',
+      details: error instanceof Error ? error.message : 'Erro desconhecido'
+    });
+  }
+});
+
+/**
+ * POST /auth/login - Fazer login
+ */
+app.post('/auth/login', async (req, res) => {
+  console.log('[POST /auth/login] Tentativa de login...');
+
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        error: 'Email e senha são obrigatórios'
+      });
+    }
+
+    const result = await authService.login({ email, password });
+
+    if (!result.success) {
+      console.log('[POST /auth/login] Falha no login:', result.message);
+      return res.status(401).json({ error: result.message });
+    }
+
+    console.log('[POST /auth/login] Login bem-sucedido:', result.user?.email);
+    res.json({
+      message: 'Login realizado com sucesso',
+      token: result.token,
+      user: result.user
+    });
+  } catch (error) {
+    console.error('[POST /auth/login] Erro:', error);
+    res.status(500).json({
+      error: 'Erro ao fazer login',
+      details: error instanceof Error ? error.message : 'Erro desconhecido'
+    });
+  }
+});
+
+/**
+ * GET /auth/me - Retorna dados do usuário autenticado
+ */
+app.get('/auth/me', authenticate, async (req, res) => {
+  try {
+    const user = await authService.findUserById(req.user!.id);
+
+    if (!user) {
+      return res.status(404).json({ error: 'Usuário não encontrado' });
+    }
+
+    res.json({ user });
+  } catch (error) {
+    console.error('[GET /auth/me] Erro:', error);
+    res.status(500).json({
+      error: 'Erro ao buscar dados do usuário'
+    });
+  }
+});
+
+/**
+ * POST /auth/change-password - Alterar senha
+ */
+app.post('/auth/change-password', authenticate, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({
+        error: 'Senha atual e nova senha são obrigatórias'
+      });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({
+        error: 'Nova senha deve ter pelo menos 6 caracteres'
+      });
+    }
+
+    const result = await authService.changePassword(req.user!.id, currentPassword, newPassword);
+
+    if (!result.success) {
+      return res.status(400).json({ error: result.message });
+    }
+
+    res.json({ message: result.message });
+  } catch (error) {
+    console.error('[POST /auth/change-password] Erro:', error);
+    res.status(500).json({
+      error: 'Erro ao alterar senha'
+    });
+  }
 });
 
 // ============================================================================
@@ -364,8 +511,8 @@ app.post('/patients/:id/assessments', async (req, res) => {
       });
     }
 
-    // Converte dateTime se fornecido
-    let dateTime: Date | undefined;
+    // Converte dateTime se fornecido, senão usa data atual
+    let dateTime: Date = new Date();
     if (assessmentData.dateTime) {
       const isoDate = convertBrazilianDateToISO(assessmentData.dateTime);
       if (!isoDate) {

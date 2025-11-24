@@ -3,7 +3,7 @@ import type { AssessmentStepProps, AssessmentWizardFormData } from './types';
 type SkinfoldField = {
   key: keyof Pick<
     AssessmentWizardFormData,
-    'tricepsMm' | 'subscapularMm' | 'suprailiacMm' | 'abdominalMm' | 'thighMm' | 'chestMm' | 'midaxillaryMm'
+    'tricepsMm' | 'subscapularMm' | 'suprailiacMm' | 'abdominalMm' | 'thighMm' | 'chestMm' | 'midaxillaryMm' | 'bicepsMm' | 'calfMm' | 'supraespinalMm'
   >;
   label: string;
   tip: string;
@@ -11,10 +11,13 @@ type SkinfoldField = {
 
 const skinfoldFields: SkinfoldField[] = [
   { key: 'tricepsMm', label: 'Tríceps', tip: 'Dobra vertical na parte posterior do braço, no ponto médio entre ombro e cotovelo.' },
+  { key: 'bicepsMm', label: 'Bíceps', tip: 'Dobra vertical na parte anterior do braço, no ponto médio entre ombro e cotovelo.' },
   { key: 'subscapularMm', label: 'Subescapular', tip: 'Dobra diagonal logo abaixo da escápula, acompanhando o ângulo do osso.' },
   { key: 'suprailiacMm', label: 'Supra-ilíaca', tip: 'Dobra diagonal acima da crista ilíaca, alinhada à linha axilar.' },
+  { key: 'supraespinalMm', label: 'Supra-espinal', tip: 'Dobra diagonal na interseção da linha axilar e horizontal da crista ilíaca.' },
   { key: 'abdominalMm', label: 'Abdominal', tip: 'Dobra vertical a 2 cm lateralmente do umbigo.' },
   { key: 'thighMm', label: 'Coxa', tip: 'Dobra vertical na parte anterior da coxa, no ponto médio entre quadril e joelho.' },
+  { key: 'calfMm', label: 'Panturrilha', tip: 'Dobra vertical na maior circunferência medial da panturrilha.' },
   { key: 'chestMm', label: 'Peitoral', tip: 'Dobra diagonal entre a axila e o mamilo (homens) ou linha axilar (mulheres).' },
   { key: 'midaxillaryMm', label: 'Axilar média', tip: 'Dobra vertical na linha axilar média, ao nível do apêndice xifoide.' },
 ];
@@ -45,6 +48,12 @@ export function AssessmentStepSkinfolds({ formData, onChange }: AssessmentStepPr
               <option value="">Selecione uma opção</option>
               <option value="Jackson-Pollock 7 dobras">Jackson &amp; Pollock – 7 dobras</option>
               <option value="Jackson-Pollock 3 dobras">Jackson &amp; Pollock – 3 dobras</option>
+              <option value="Guedes">Guedes (brasileiro)</option>
+              <option value="Petroski">Petroski (brasileiro)</option>
+              <option value="Faulkner">Faulkner – 4 dobras</option>
+              <option value="Deurenberg">Deurenberg</option>
+              <option value="Slaughter">Slaughter (crianças)</option>
+              <option value="Somatotipo">Somatotipo Heath-Carter</option>
               <option value="Outro">Outro protocolo</option>
             </select>
           </div>

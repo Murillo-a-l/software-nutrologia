@@ -203,8 +203,8 @@ function createPDF(data: ReportData): Promise<Buffer> {
     doc.fillColor(textColor).fontSize(11).font('Helvetica');
 
     patientData.forEach(([label, value]) => {
-      doc.font('Helvetica-Bold').text(label, 50, yPosition, { width: 150, continued: true });
-      doc.font('Helvetica').text(value, { width: 350 });
+      doc.font('Helvetica-Bold').text(label ?? '', 50, yPosition, { width: 150, continued: true });
+      doc.font('Helvetica').text(value ?? '', { width: 350 });
       yPosition += 20;
     });
 
